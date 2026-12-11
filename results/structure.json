@@ -1,0 +1,29 @@
+[
+  {
+    "cross": 0.1,
+    "trials": 20,
+    "reach_median": 321.5,
+    "wcc_extra_median": 19669.0,
+    "local_recall_median": 0.06290407063753367,
+    "generation_median_s": 0.23100585001520813,
+    "setup_median_s": 0.2364697999728378
+  },
+  {
+    "cross": 0.5,
+    "trials": 200,
+    "reach_median": 312.0,
+    "wcc_extra_median": 19677.5,
+    "local_recall_median": 0.05608447777122476,
+    "generation_median_s": 0.2470125500112772,
+    "setup_median_s": 0.22436585000832565
+  },
+  {
+    "cross": 0.9,
+    "trials": 20,
+    "reach_median": 295.0,
+    "wcc_extra_median": 19696.5,
+    "local_recall_median": 0.03958795873057333,
+    "generation_median_s": 0.2704964999866206,
+    "setup_median_s": 0.2427196999778971
+  }
+]

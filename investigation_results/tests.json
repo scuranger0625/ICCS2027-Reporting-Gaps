@@ -1,0 +1,6 @@
+{
+  "gap_bypass": true,
+  "hidden_transfer_not_inferred": true,
+  "networkx_oracle_graphs": 20,
+  "passed": true
+}

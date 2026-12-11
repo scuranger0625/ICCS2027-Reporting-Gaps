@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+smoke_new/
+*_results_new/
+*.aux
+*.log
+*.out
+*.synctex.gz

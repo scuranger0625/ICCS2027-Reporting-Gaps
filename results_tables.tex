@@ -1,0 +1,34 @@
+\begin{table}[t]
+\centering\small
+\caption{Main condition: 200 graphs of 20,000 events. Memory is incremental traced Python peak, median of three separately instrumented trials, excluding retained graph storage.}
+\label{tab:main}
+\begin{tabular}{lrrr}\toprule
+Operation & Median ms & P95 ms & Memory MiB\\\midrule
+Bellman--Ford (cost) & 0.917 & 1.653 & 0.072\\
+Dijkstra (cost) & 0.668 & 1.268 & 0.029\\
+Topological (cost) & 1.256 & 1.881 & 0.019\\
+BFS (directed) & 0.279 & 0.656 & 0.011\\
+DFS (directed) & 0.250 & 0.685 & 0.011\\
+BFS (association) & 12.885 & 18.904 & 2.525\\
+DFS (association) & 12.702 & 17.468 & 2.535\\
+Union--Find (association) & 15.839 & 20.180 & 3.398\\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[t]\centering\small
+\caption{Paired operation-time ratios at the main condition. Values above one mean the numerator took longer. Descriptive percentile bootstrap intervals use 10,000 resamples; no multiplicity-adjusted significance is claimed.}
+\label{tab:ratios}
+\begin{tabular}{lrr}\toprule
+Numerator / denominator & Geometric mean & 95\% interval\\\midrule
+Union--Find / BFS (association) & 1.20 & [1.17, 1.23]\\
+DFS / BFS (directed) & 0.97 & [0.87, 1.08]\\
+Bellman--Ford / Dijkstra (cost) & 1.35 & [1.28, 1.42]\\
+Topological / Dijkstra (cost) & 1.91 & [1.81, 2.02]\\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[t]\centering\small
+\caption{Medians at 20,000 events. Extra association candidates are $|W\setminus R|$; local coverage is $|R_{local}\cap R|/|R|$. These are not fraud classification metrics.}
+\label{tab:scope}
+\begin{tabular}{rrrrr}\toprule
+$p$ & Trials & Directed events & Extra association & Local coverage\\\midrule
+0.1 & 20 & 321.5 & 19669.0 & 0.063\\
+0.5 & 200 & 312.0 & 19677.5 & 0.056\\
+0.9 & 20 & 295.0 & 19696.5 & 0.040\\
+\bottomrule\end{tabular}\end{table}

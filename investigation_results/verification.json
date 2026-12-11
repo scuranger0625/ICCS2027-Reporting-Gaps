@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "rows_checked": 155520,
+  "inputs_regenerated_exactly": 540,
+  "saved_graph_oracle_checks": 108,
+  "source_sha256": "81e3decf7000ec5057407d75a6f72e15a3316b5438556d7cfa72371374b0409c",
+  "dense_temporal_closure_checked": true
+}

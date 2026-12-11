@@ -1,0 +1,38 @@
+[
+  {
+    "accounts": 2000,
+    "gap": 1,
+    "reach_gain_pp": 6.111111111111117,
+    "candidate_increase": 0.5111111111111111
+  },
+  {
+    "accounts": 2000,
+    "gap": 10,
+    "reach_gain_pp": 6.6666666666666705,
+    "candidate_increase": 0.6444444444444444
+  },
+  {
+    "accounts": 2000,
+    "gap": 50,
+    "reach_gain_pp": 7.916666666666683,
+    "candidate_increase": 1.0222222222222221
+  },
+  {
+    "accounts": 10000,
+    "gap": 1,
+    "reach_gain_pp": 5.555555555555553,
+    "candidate_increase": 0.4444444444444442
+  },
+  {
+    "accounts": 10000,
+    "gap": 10,
+    "reach_gain_pp": 6.388888888888894,
+    "candidate_increase": 0.5222222222222221
+  },
+  {
+    "accounts": 10000,
+    "gap": 50,
+    "reach_gain_pp": 6.5277777777777715,
+    "candidate_increase": 0.5333333333333328
+  }
+]

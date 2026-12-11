@@ -1,0 +1,42 @@
+[
+  {
+    "numerator": "WCC_UF",
+    "denominator": "WCC_BFS",
+    "geomean_ratio": 1.196247306942926,
+    "ci95": [
+      1.1656387806092696,
+      1.2265002883181038
+    ],
+    "trials": 200
+  },
+  {
+    "numerator": "Reach_DFS",
+    "denominator": "Reach_BFS",
+    "geomean_ratio": 0.9662760108238106,
+    "ci95": [
+      0.8660067476784226,
+      1.0810348559965528
+    ],
+    "trials": 200
+  },
+  {
+    "numerator": "Cost_BellmanFord",
+    "denominator": "Cost_Dijkstra",
+    "geomean_ratio": 1.3506970961459104,
+    "ci95": [
+      1.2832498793820395,
+      1.4204132187215521
+    ],
+    "trials": 200
+  },
+  {
+    "numerator": "Cost_Topological",
+    "denominator": "Cost_Dijkstra",
+    "geomean_ratio": 1.9124861524964034,
+    "ci95": [
+      1.8102641312387597,
+      2.021223601576287
+    ],
+    "trials": 200
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "numpy": "2.2.4",
+  "source_sha256": "81e3decf7000ec5057407d75a6f72e15a3316b5438556d7cfa72371374b0409c",
+  "started_utc": "2026-11-16T05:20:54Z"
+}

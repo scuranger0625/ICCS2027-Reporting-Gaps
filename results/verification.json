@@ -1,0 +1,33 @@
+{
+  "rows": 2240,
+  "graphs": 280,
+  "source_hash_matches": true,
+  "regenerated_inputs_match": [
+    {
+      "n": 2000,
+      "trial": 0,
+      "cross": 0.5
+    },
+    {
+      "n": 20000,
+      "trial": 199,
+      "cross": 0.5
+    },
+    {
+      "n": 100000,
+      "trial": 19,
+      "cross": 0.5
+    },
+    {
+      "n": 20000,
+      "trial": 19,
+      "cross": 0.1
+    },
+    {
+      "n": 20000,
+      "trial": 19,
+      "cross": 0.9
+    }
+  ],
+  "passed": true
+}

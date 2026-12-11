@@ -1,0 +1,129 @@
+\documentclass[runningheads]{llncs}
+\usepackage{graphicx,booktabs,amsmath,amssymb,url}
+\setlength{\tabcolsep}{4pt}
+\begin{document}
+\title{Reporting Gaps and Temporal Reconstruction in Simulated Cross-Bank Investigations}
+\titlerunning{Reporting Gaps in Cross-Bank Investigations}
+\author{Chen Hong}
+\authorrunning{Chen Hong}
+\institute{Department of Computer Science and Information Engineering\\
+National Central University, Taoyuan, Taiwan\\
+\email{leon28473787@gmail.com}}
+\maketitle
+\begin{abstract}
+Missing cross-bank reports can hide transactions and disconnect visible investigative leads. We separate these losses in a five-bank simulation using temporal event graphs and a common supplied alert. Chain, cycle and scatter--gather motifs are embedded in background activity, varying reporting coverage, delay, population, spacing and inspection budget. Across 540 histories of 20,000 events, rebuilding consecutive shared-account links from visible reports recovers @@GAIN@@ percentage points of target reachability under 50\% remote reporting at 50 event steps after motif completion, compared with an induced-graph reference (paired 95\% interval [@@CI@@]). Nevertheless, @@HIDDEN@@\% of targets remain unobserved and @@FRAGMENT@@\% remain visible but unreachable. Directed retrieval outperforms chronological inspection at budget 10 but underperforms at budget 200 in this setting. The contribution is a reproducible decomposition of observation, representation and inspection losses. Reconstructed links denote chronological association, not the movement of specific funds.
+\keywords{Temporal event graphs \and Cross-bank simulation \and Missing reports \and Investigative retrieval}
+\end{abstract}
+
+\section{Introduction}
+An investigator following an alert across banks may lack transactions from other institutions or receive them late. Available records can also lose associations if graph links were formed before records were removed. These mechanisms must be separated before attributing retrieval outcomes to search algorithms or effective anti-money-laundering (AML) detection.
+
+We ask how much target coverage is lost through unavailable reports versus disconnected history, how much reconstruction restores, and how inspection budgets change its value. The computational-science contribution is a controlled simulation isolating these mechanisms across activity densities and temporal spacings, with preserved inputs and matched comparisons.
+
+Weak connectivity, traversal and shortest paths answer different questions: association, reachability and additive cost. Their outputs are not interchangeable fraud predictions.
+
+\section{Related Work and Scope}
+AMLSim generates bank transactions with laundering patterns \cite{amlsim}; Altman et al. provide a richer agent-based generator and labeled benchmarks \cite{altman}. Our controlled generator sacrifices behavioral realism to isolate reporting and representation effects. Its motifs are structural test targets inspired by this literature, not evidence of illicit activity or a reproduction of AMLSim.
+
+Temporal event graphs represent interactions as chronologically linked vertices \cite{mellor}, supporting connectivity and percolation analysis \cite{kivela}. Path definitions affect reachability and comparability \cite{casteigts}. We apply this established representation to bank-specific observation masks and investigative budgets; the containment properties below are diagnostic invariants, not new graph theory.
+
+Our evaluation concerns retrieval from a supplied alert under partial observation. Rather than evaluating classifier training, it measures how reporting masks and event-graph construction affect the availability of targets for inspection. The use of planted targets permits an exact accounting of these losses within the simulation.
+
+\section{Observation Model and Retrieval Tasks}
+\subsection{Event graphs before and after observation}
+Let event $e_i=(s_i,r_i,t_i)$ record two distinct accounts and a unique timestamp, with $t_i=i$. For each account, link consecutive events involving it from earlier to later. Merge duplicate links when two events share both accounts. The resulting graph $G$ is acyclic, has at most $2|V|$ edges, and retains cyclic transfers at the account level. Its edges encode shared-account chronology irrespective of sender/receiver role; they are not directed fund-flow edges.
+
+For visible event set $O$ and supplied alert $s\in O$, consider two constructions. The \emph{induced reference} $G_I=G[O]$ retains only original links with visible endpoints. The \emph{rebuilt graph} $G_B$ instead links consecutive \emph{visible} events for each account. The induced reference requires the complete-history edge relation and is a counterfactual diagnostic, not a claim that a bank can observe hidden activity. Rebuilding uses only available account identifiers and timestamps. Let $R_I$, $R_B$ and $R_F$ be events reachable from $s$ in the induced, rebuilt and full graphs, excluding $s$. Then
+\begin{equation}
+R_I\subseteq R_B\subseteq R_F\cap O.\label{eq:containment}
+\end{equation}
+An induced link remains consecutive after deletion. Conversely, every rebuilt link expands into a chronological same-account path in the full graph. These observations establish the two inclusions. Rebuilding preserves the reachability of the dense graph linking every earlier/later visible pair sharing an account, while avoiding its quadratic edge expansion.
+
+For events $a\!\to\!b$, $b\!\to\!c$, $b\!\to\!d$, hiding the middle event still permits rebuilding an association through $b$. If the third event is $c\!\to\!d$, no connection can be inferred. Reconstruction bypasses unseen same-account activity, but cannot recover an unseen transfer to an otherwise unconnected account.
+
+\subsection{Reporting, ranking and loss decomposition}
+Bank 0 is the observing institution. Events touching one of its accounts are visible immediately. A remote event is visible at query cutoff $c$ if it is selected for reporting with probability $q$ and $t_i+d\leq c$, where $d$ is a delay in global event steps. Selection uses one uniform draw per event, shared across conditions. Thus coverage masks are nested at fixed delay. The identical externally supplied alert is made visible in every condition, even when it would not otherwise be reported. This isolates missing history from missing initial alerts. It assumes reliable cross-bank account identifiers but implements no identity-resolution or authorization service.
+
+Given inspection budget $B$, five label-independent rankings select up to $B$ events, excluding the alert. \emph{Hop} orders directed reachable events by BFS distance; \emph{gap cost} uses Dijkstra with positive integer edge weight $1+\lfloor\log_2(t_v-t_u)\rfloor$. Both break ties by increasing event ID. The latter is a temporal-proximity heuristic, not a calibrated risk or monetary cost. \emph{Association/recent} ranks the alert's weak component newest first. \emph{All/recent} ranks all visible events newest first. \emph{After-alert/earliest} ranks visible events strictly after the alert oldest first, using the same starting information without graph structure. The last baseline was added during protocol review before aggregate results were inspected; this study was not preregistered. DFS and Union--Find have separate correctness and performance roles, rather than being relabeled as competing detectors.
+
+Let $T$ contain the eight non-alert motif events and $K_B$ the inspected set. We measure target retrieval $|K_B\cap T|/8$ and target precision $|K_B\cap T|/|K_B|$ (zero for an empty set). These measure planted-target retrieval, not operational laundering accuracy. For directed rankings, the total missed-target fraction decomposes exactly as
+\begin{equation}
+1-\frac{|K_B\cap T|}{8}
+=\underbrace{\frac{|T\setminus O|}{8}}_{\text{unobserved}}
++\underbrace{\frac{|(T\cap O)\setminus R|}{8}}_{\text{disconnected}}
++\underbrace{\frac{|(T\cap R)\setminus K_B|}{8}}_{\text{uninspected}}.\label{eq:loss}
+\end{equation}
+We also retain the candidate count $|R|$, which can grow when reachability improves. All eight targets are reachable under full observation by construction; full reach is therefore a consistency check, not a detection achievement.
+
+\section{Simulation and Verification Protocol}
+\subsection{Factorial design}
+Each history contains 20,000 events and five equally sized banks. Account $a$ belongs to bank $a\bmod5$. Background events sample distinct sender and receiver accounts uniformly; amounts are uniform integers from 1 to 1,000 synthetic units. With account populations 2,000 and 10,000, expected background account involvement differs fivefold. Cross-bank transfers occur with probability approximately 0.8, rather than through an independently fitted bank-mixing model.
+
+Nine scheduled events overwrite background events using randomly selected existing accounts. A chain follows ten distinct accounts; a cycle returns to its first account after nine transfers. Scatter--gather begins with an alert transfer to an intermediary, followed by four outward transfers and four transfers from those recipients to a common beneficiary. Chain/cycle amounts are 1,000; scatter/gather transfers after the alert are 250. Amounts are archived but unused in ranking. Balances and fungible-fund attribution are not simulated. Motif accounts remain active in background traffic, allowing intervening activity to interrupt immediate predecessor links.
+
+The motif's final event is at index 19,949. Consecutive motif events are separated by 1, 10 or 50 global events. Query cutoffs are at that final event or 50 events later. These horizons are controlled evaluation points anchored to known simulated completion; they are not a proposed stopping rule available to an investigator. The first motif event is the supplied alert, and the remaining eight are held-out evaluation targets.
+
+\begin{table}[t]\centering
+\caption{Primary design. Every generated history is reused across observation, graph, ranking and budget conditions.}\label{tab:design}
+\begin{tabular}{ll}\toprule
+Factor & Values\\\midrule
+Accounts; banks; events & 2,000 or 10,000; 5; 20,000\\
+Motif; spacing & Chain, cycle, scatter--gather; 1, 10, 50 steps\\
+Remote $(q,d)$ & $(0,0),(1,0),(0.5,0),(1,25),(1,100),(0.5,25)$\\
+Query horizon; budget & 0 or 50 steps after motif end; 10, 50, 200 events\\
+History replication & 30 base seeds across 18 structural cells\\
+Graph construction & Induced reference; visible-history reconstruction\\\bottomrule
+\end{tabular}\end{table}
+
+The 540 histories contain 10.8 million events in aggregate, with 20,000 in each history. Seeds 731000--731029 are reused across the 18 account/motif/spacing cells for common-random-number comparisons. The 155,520 primary measurement rows are repeated evaluations, not independent samples; the additional chronological baseline contributes 19,440 rows.
+
+\subsection{Correctness, uncertainty and computational checks}
+Fixtures distinguish bypassable same-account activity from an unrecoverable hidden cross-account transfer. BFS hop distances and positive-cost Dijkstra distances are checked against independent NetworkX routines, including Bellman--Ford on 20 randomized small graphs. Every primary evaluation asserts matching reachability domains, reachable-set containment in the weak component, visible-target bounds, full-report target reach, and $R_I\subseteq R_B$. Post-run verification regenerates every saved input exactly and checks library distances and dense temporal-closure reachability on 108 saved observation graphs spanning all 18 structural cells. Assertions halt execution on failure.
+
+Reported means equally weight the 18 cells within each base seed, then average the 30 seed-level values. Paired effects are computed within identical histories and observation conditions. Percentile 95\% intervals use 10,000 bootstrap resamples of the 30 base-seed clusters (bootstrap seed 20261117), preserving dependence across cells, policies and rankings. They quantify Monte Carlo uncertainty under this generator, not uncertainty about real banking populations. Intervals are descriptive and unadjusted for multiple comparisons; no familywise significance claim is made. Complete cell-level summaries are retained.
+
+Experiments use Python 3.13.2, NumPy 2.2.4 and NetworkX 3.4.2 on Windows 11 (16 logical CPUs, 39.4 GiB RAM). Build time and combined query time are archived separately. The latter includes hop distances, weighted distances and weak traversal, rather than per-ranking latency. Background load is uncontrolled.
+
+The bundle also preserves separate latency, scaling and incremental-memory checks on 280 histories of 2,000--100,000 events. BFS and DFS agree on directed sets; both agree with Union--Find on weak sets. Dijkstra, Bellman--Ford and topological relaxation agree on positive-cost distances. Those checks use different alerts, mixing and costs and are not pooled here. Union--Find timing includes index construction; traversals use prebuilt adjacency. Traced allocations exclude retained graph storage, preventing end-to-end memory claims.
+
+\section{Results}
+\subsection{Observation loss versus representation loss}
+\input{visibility_table.tex}
+All specified correctness assertions and saved-input checks passed. Table~\ref{tab:visibility} separates visible-target availability from reachability at horizon $+50$. Under 50\% remote reporting, @@VISIBLE@@\% of targets are visible, but only @@INDUCED@@\% are reachable in the induced reference. Rebuilding increases reach to @@REBUILT@@\%, a paired gain of @@GAIN@@ percentage points [@@CI@@]. The remaining @@FRAGMENT@@ percentage points of visible but unreachable targets show that chronological relinking cannot substitute for missing transfers. The decomposition also prevents crediting reconstruction with recovering the @@HIDDEN@@\% of targets that were never observed.
+
+At horizon $+50$, delay 25 has expired for every motif event, although later background events can remain absent. Delay 100 can still hide recent targets. Full reporting produces identical constructions and 100\% target reach, as required by design rather than as evidence of AML sensitivity.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{sensitivity.pdf}
+\caption{Rebuilt minus induced reach under 50\% remote reporting at horizon $+50$: target gain (left) and additional candidates (right), averaging three motifs and 30 base seeds. Bars are clustered 95\% intervals.}\label{fig:sensitivity}
+\end{figure}
+Figure~\ref{fig:sensitivity} exposes the trade-off hidden by a single aggregate retrieval number. @@SENSITIVITY@@ Candidate expansion is not automatically harmful, since additional targets may become available, but it makes the inspection budget an essential part of evaluation. The result is specific to uniform background traffic and the tested densities.
+
+\subsection{Retrieval under finite inspection budgets}
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{retrieval.pdf}
+\caption{Target retrieval on rebuilt graphs or the corresponding visible event list. Curves average 18 cells and 30 base seeds; shading gives clustered 95\% intervals. Some curves overlap. Both horizons expose the sensitivity of recency-based retrieval.}\label{fig:retrieval}
+\end{figure}
+Figure~\ref{fig:retrieval} reports all five rankings at the three budgets. Table~\ref{tab:budget} isolates the comparison with chronological inspection under half reporting. @@RETRIEVAL@@ Weak-component membership alone does not determine an inspection order; association/recent evaluates one specific use of that candidate set.
+\input{budget_table.tex}
+
+At horizon $+50$ under full reporting, the newest 50 events follow the motif, forcing all/recent retrieval to zero at budget 50. At horizon 0 and short spacing, recency can cover the entire motif. Both horizons and the after-alert baseline expose this design sensitivity. Gap costs likewise remain uncalibrated heuristics.
+
+\section{Discussion and Conclusion}
+Observation, graph connectivity and inspection capacity impose different constraints. At small budgets, a directed candidate set concentrates inspection on associated events. Once that set is exhausted, increasing the budget cannot recover disconnected targets, whereas chronological inspection can still encounter them. This explains the observed reversal across budgets without establishing a universally preferable strategy.
+
+External validity is limited by one motif per history, uniform activity, fixed bank sizes, perfect account identifiers, deterministic delay and independently missing remote reports. Missingness correlated with illicit activity, adaptive adversaries, heterogeneous banks and bursty reporting are not represented. The alert is always correct and supplied; false or delayed initial alerts are outside scope. There is no financial calibration, conserved-balance model, actual bank data, privacy guarantee or deployed distributed system. Event direction tracks chronology rather than transfer of specific funds. Thus results support a diagnostic simulation methodology, not regulatory thresholds or production performance predictions.
+
+Observation and representation losses should be reported separately, followed by finite-budget retrieval. Further validation requires richer generators and authorized transaction histories with common alerts and explicit timing semantics.
+
+\paragraph{Reproducibility.} The companion bundle contains code, designs, generated inputs, raw measurements, environment metadata and verification instructions.
+\paragraph{AI assistance.} An OpenAI assistant supported source retrieval, code development, experiment execution, analysis and manuscript drafting. The author is responsible for the final content and its verification.
+
+\begin{thebibliography}{5}
+\bibitem{amlsim} Suzumura, T., Kanezashi, H.: AMLSim: Multi-agent simulator for synthetic banking transaction data. IBM, software repository. \url{https://github.com/IBM/AMLSim} (accessed 16 November 2026)
+\bibitem{altman} Altman, E., Blanu\v{s}a, J., von Niederh\"ausern, L., Egressy, B., Anghel, A., Atasu, K.: Realistic Synthetic Financial Transactions for Anti-Money Laundering Models. Advances in Neural Information Processing Systems \textbf{36} (2023). \url{https://doi.org/10.52202/075280-1300}
+\bibitem{mellor} Mellor, A.: The temporal event graph. arXiv:1706.02128 (2017). \url{https://doi.org/10.48550/arXiv.1706.02128}
+\bibitem{kivela} Kivel\"a, M., Cambe, J., Saram\"aki, J., Karsai, M.: Mapping temporal-network percolation to weighted, static event graphs. Scientific Reports \textbf{8}, 12357 (2018). \url{https://doi.org/10.1038/s41598-018-29577-2}
+\bibitem{casteigts} Casteigts, A., Corsini, T., Sarkar, W.: Simple, strict, proper, happy: A study of reachability in temporal graphs. arXiv:2208.01720, version 4 (2024). \url{https://doi.org/10.48550/arXiv.2208.01720}
+\end{thebibliography}
+\end{document}

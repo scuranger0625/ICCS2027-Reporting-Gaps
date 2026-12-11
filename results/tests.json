@@ -1,0 +1,58 @@
+{
+  "fixtures": [
+    {
+      "n": 5,
+      "edges": [
+        [
+          0,
+          2,
+          4
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          2
+        ]
+      ],
+      "seeds": [
+        0
+      ],
+      "passed": true
+    },
+    {
+      "n": 4,
+      "edges": [],
+      "seeds": [
+        1
+      ],
+      "passed": true
+    },
+    {
+      "n": 4,
+      "edges": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "seeds": [
+        0,
+        3
+      ],
+      "passed": true
+    }
+  ],
+  "direction_counterexample": true,
+  "negative_edge_dag": true
+}

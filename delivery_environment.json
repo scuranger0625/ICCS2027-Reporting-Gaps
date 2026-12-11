@@ -1,0 +1,21 @@
+{
+  "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "numpy": "2.2.4",
+  "networkx": "3.4.2",
+  "psutil": "6.1.1",
+  "matplotlib": "3.10.0",
+  "logical_cpus": 16,
+  "ram_bytes": 42289852416,
+  "scope": "Captured at delivery; original run metadata remains in each results directory",
+  "source_hashes": {
+    "analyze.py": "cf33bde3dc6d882f26e60fcbbd209343cead5adfaeffc6465f7088f034661574",
+    "analyze_investigation.py": "d5312efa68b36ecb4598fd4c07d7bce1ff49ae3b1cbc9fe31efa80088d621952",
+    "benchmark.py": "f0e8c983b1ccb4f4be948eec2b9087575c2b5b7c4ed423bd5ddf3879ff10682b",
+    "build_manuscript.py": "0be61cf12a62c06971bb0750f87b9a28b17196d8753312d7257de2744aaa321d",
+    "investigation.py": "81e3decf7000ec5057407d75a6f72e15a3316b5438556d7cfa72371374b0409c",
+    "prepare_tables.py": "cbedf493694d66112ebc8138bb7ccedc3eff565da679848f43f24688bd70ab4a",
+    "verify_investigation.py": "2d156c4a678f284c794bf12882d4a13f40b89605491a880c6229bd320e2296a5",
+    "verify_saved.py": "1c8865e668a80f92a8b58381b7ad7e944c4c12514b052a8abb16c4fbcc49b767"
+  }
+}

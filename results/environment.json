@@ -1,0 +1,12 @@
+{
+  "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "logical_cpus": 16,
+  "ram_bytes": 42289852416,
+  "numpy": "2.2.4",
+  "networkx": "3.4.2",
+  "psutil": "6.1.1",
+  "utc": "2026-11-16T00:04:22Z",
+  "source_sha256": "f0e8c983b1ccb4f4be948eec2b9087575c2b5b7c4ed423bd5ddf3879ff10682b"
+}
